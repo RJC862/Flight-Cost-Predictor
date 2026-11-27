@@ -13,6 +13,8 @@ SCHEMA = {
     "dest": "category",
     "itinerary_id": "string",
     "days_before_departure": "int16",
+    "dep_month": "int4",
+    "dep_day": "int4"
 }
 
 COLUMN_MAP = {
@@ -31,6 +33,8 @@ def load_flights(path: str) -> pd.DataFrame:
     df["departure_date"] = pd.to_datetime(df["departure_date"])
     df["observed_date"] = pd.to_datetime(df["observed_date"])
 
+    df["dep_month"] = df["departure_date"].dt.month
+    df["dep_day"] = df["departure_date"].dt.dayofweek
     df = df[list(SCHEMA)].astype(SCHEMA)
 
     return df
