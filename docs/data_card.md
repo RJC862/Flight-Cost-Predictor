@@ -1,6 +1,6 @@
 # Kaggle Dataset Source
 
-[Airfaire Time Machine (Kaggle)](https://www.kaggle.com/datasets/pooyanayebi/airfare-time-machine-us-flight-prices)
+<a href="https://www.kaggle.com/datasets/pooyanayebi/airfare-time-machine-us-flight-prices" target="_blank" rel="noopener noreferrer">Airfaire Time Machine (Kaggle)</a>
 
 # About the Dataset
 
@@ -10,10 +10,11 @@ The most important fact was the pure size of the dataset, with ~38.5 million row
 
 # Sampling the data
 
-Instead of using all 38 million rows of data, I chose 7 routes with a wide range of attributes. These attributes include popularity, distance, airline, location, price, and turnover flights. I manually chose these routes simply by looking through the (routes.csv)[../data/raw/flights.csv] file. The variability in attributes offer a better representation of the relationship between ticket prices and various attributes.
+Instead of using all 38 million rows of data, I chose 7 routes with a wide range of attributes. These attributes include popularity, distance, airline, location, price, and turnover flights. I manually chose these routes simply by looking through the [routes.csv](../data/raw/flights.csv) file. The variability in attributes offers a better representation of the relationship between ticket prices and various attributes.
 
 Sampling code:
-'''
+
+```python
 routes = ["MSP-ORD", "LAS-LAX", "LAX-IAH", "LAX-ATL", "EWR-SFO", "SEA-LAX", "BOS-LAX"]
 
 duckdb.sql(f"""COPY (
@@ -22,7 +23,7 @@ FROM 'dataset/flight_prices.parquet'
 WHERE route IN ({", ".join(repr(r) for r in routes)})
 ) TO 'training-data/sample_flights.parquet' (FORMAT parquet)
 """)
-'''
+```
 
 This produced ~500k rows of useable data.
 
@@ -47,7 +48,7 @@ The most important identifying information was chosen for the purpose of plottin
 - "dep_hour"
 
 The Pandas dataframe was created from the previous flight samples according to this schema.
-Later, the 500k row sample was sampled into 50k rows, which makes plotting relationships and distributions faster while preserving accuracy.
+Later, the 500k row sample was sampled into 50k rows, which made plotting relationships and distributions faster while preserving accuracy.
 
 # Data Validation Results
 
