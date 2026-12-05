@@ -34,7 +34,8 @@ Here we see the exact numbers that we can connect back to the box and whisker pl
 Looking at the data, United Airlines consistently offers the next lowest prices, which also lines up with my experience. Alaska, Delta, and American have competitive prices as well, but also have outliers and generally higher prices.
 
 Median price by route x airline:
-| | Airline | Alaska Airlines | American Airlines | Delta Airlines |
+| Airline | Alaska Airlines | American Airlines | Delta Airlines |
+| --- | --- | --- | --- |
 | Route |  
 | BOS-LAX | 189.0 | 219.0 | 274.0 |  
 | EWR-SFO | 215.0 | 219.0 | 225.0 |
