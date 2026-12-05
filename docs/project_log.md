@@ -34,15 +34,15 @@ Here we see the exact numbers that we can connect back to the box and whisker pl
 Looking at the data, United Airlines consistently offers the next lowest prices, which also lines up with my experience. Alaska, Delta, and American have competitive prices as well, but also have outliers and generally higher prices.
 
 Median price by route x airline:
-airline Alaska Airlines American Airlines Delta Airlines  
-route  
-BOS-LAX 189.0 219.0 274.0  
-EWR-SFO 215.0 219.0 225.0  
-LAS-LAX 166.0 129.0 121.0  
-LAX-ATL 181.0 279.0 329.0  
-LAX-IAH 197.0 209.0 199.0  
-MSP-ORD 417.0 158.0 171.0  
-SEA-LAX 179.0 199.0 179.0
+| | Airline | Alaska Airlines | American Airlines | Delta Airlines |
+| Route |  
+| BOS-LAX | 189.0 | 219.0 | 274.0 |  
+| EWR-SFO | 215.0 | 219.0 | 225.0 |
+| LAS-LAX | 166.0 | 129.0 | 121.0 |
+| LAX-ATL | 181.0 | 279.0 | 329.0 |
+| LAX-IAH | 197.0 | 209.0 | 199.0 |
+| MSP-ORD | 417.0 | 158.0 | 171.0 |
+| SEA-LAX | 179.0 | 199.0 | 179.0 |
 
 airline Southwest Airlines United Airlines  
 route  
@@ -56,6 +56,6 @@ SEA-LAX 153.0 164.0
 
 ### Price by Stops
 
-![Price by Stops](../images/price-by-stops.png)
-
 The number of stops does not affect the median, but greatly affects the price spread. You can generally expect flights to be priced similarly for more stops. The less stops there are, the more variability in pricing.
+
+![Price by Stops](../images/price-by-stops.png)
