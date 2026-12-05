@@ -2,16 +2,13 @@
 
 ## Price distribution
 
-Price follows a mostly log normal distribution, even when plotting price by route.
+Price follows a mostly log normal distribution, even when plotting price by route. The distribution is also very dense around the mean, which may be attributed to the fact that only 7 routes are used, and larger airlines cover many routes, which may influence the distribution to overrepresent ticket prices. This effect is exacerbated for less popular routes such as MSP-ORD, where there is a noticeable spike at the mean.
 ![Price distributions](../images/price-distribution-overall.png)
 ![](../images/route-price-distribution.png)
 
-The distribution is also very dense around the mean, which may be attributed to the fact that only 7 routes are used, and larger airlines cover many routes, which may influence the distribution to overrepresent ticket prices. This effect is exacerbated for less popular routes such as MSP-ORD, where there is a noticeable spike at the mean.
-
 ## Price vs Attribute and Price by Attribute - Relational plots
 
-![Price vs Days Before Departure](../images/price-vs-dbd.png)
-![](../images/route-price-vs-dbd.png)
+### Price vs Days before Departure
 
 The overall relationship is quite clear: The closer we get to the departure date, the more precipitous the price growth. However, this description does not tell the whole story.
 
@@ -21,9 +18,20 @@ For now, the cause is unclear. Some routes are popular with stable prices, other
 
 Note: I did include a density view of the median price vs days before departure in the notebook but it's ugly and not really useful so I will pretend it does not exist.
 
-![Price by Airline](../images/price-by-airlines.png)
+![Price vs Days Before Departure](../images/price-vs-dbd.png)
+![](../images/route-price-vs-dbd.png)
+
+### Price by Airline
 
 The top five airlines were used. We can see that there are a few notable outliers, which is why median is used when plotting relational data. Each airline also keeps their ticket prices within a clear range, with Southwest Airlines being the cheapest by median. This indicates generally how each airline prices their tickets relative to other airlines.
+
+![Price by Airline](../images/price-by-airlines.png)
+
+### Price by Route x Airline
+
+Here we see the exact numbers that we can connect back to the box and whisker plot for price by airline. Perhaps the reason Southwest Airlines had the smallest median was because it doesn't cover 2 of the routes in the sample. Thus, Southwest Airlines is underrepresented in the sample data. However, for the routes that Southwest does cover, it by far beats all other airlines on price and affordability.
+
+Looking at the data, United Airlines consistently offers the next lowest prices, which also lines up with my experience. Alaska, Delta, and American have competitive prices as well, but also have outliers and generally higher prices.
 
 Median price by route x airline:
 airline Alaska Airlines American Airlines Delta Airlines  
@@ -46,9 +54,7 @@ LAX-IAH NaN 198.0
 MSP-ORD 99.0 158.0  
 SEA-LAX 153.0 164.0
 
-Here we see the exact numbers that we can connect back to the box and whisker plot for price by airline. Perhaps the reason Southwest Airlines had the smallest median was because it doesn't cover 2 of the routes in the sample. Thus, Southwest Airlines is underrepresented in the sample data. However, for the routes that Southwest does cover, it by far beats all other airlines on price and affordability.
-
-Looking at the data, United Airlines consistently offers the next lowest prices, which also lines up with my experience. Alaska, Delta, and American have competitive prices as well, but also have outliers and generally higher prices.
+### Price by Stops
 
 ![Price by Stops](../images/price-by-stops.png)
 
