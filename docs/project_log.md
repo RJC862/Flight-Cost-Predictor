@@ -34,26 +34,16 @@ Here we see the exact numbers that we can connect back to the box and whisker pl
 Looking at the data, United Airlines consistently offers the next lowest prices, which also lines up with my experience. Alaska, Delta, and American have competitive prices as well, but also have outliers and generally higher prices.
 
 Median price by route x airline:
-| Airline | Alaska Airlines | American Airlines | Delta Airlines |
-| --- | --- | --- | --- |
+| | Airline | Alaska Airlines | American Airlines | Delta Airlines | Southwest Airlines | United Airlines
+| --- | --- | --- | --- | --- |
 | Route |  
-| BOS-LAX | 189.0 | 219.0 | 274.0 |  
-| EWR-SFO | 215.0 | 219.0 | 225.0 |
-| LAS-LAX | 166.0 | 129.0 | 121.0 |
-| LAX-ATL | 181.0 | 279.0 | 329.0 |
-| LAX-IAH | 197.0 | 209.0 | 199.0 |
-| MSP-ORD | 417.0 | 158.0 | 171.0 |
-| SEA-LAX | 179.0 | 199.0 | 179.0 |
-
-airline Southwest Airlines United Airlines  
-route  
-BOS-LAX 175.0 189.0  
-EWR-SFO NaN 324.0  
-LAS-LAX 116.0 116.0  
-LAX-ATL 215.0 217.0  
-LAX-IAH NaN 198.0  
-MSP-ORD 99.0 158.0  
-SEA-LAX 153.0 164.0
+| BOS-LAX | 189.0 | 219.0 | 274.0 | 175.0 | 189.0 |
+| EWR-SFO | 215.0 | 219.0 | 225.0 | NaN | 324.0 |
+| LAS-LAX | 166.0 | 129.0 | 121.0 | 116.0 | 116.0 |
+| LAX-ATL | 181.0 | 279.0 | 329.0 | 215.0 | 217.0 |
+| LAX-IAH | 197.0 | 209.0 | 199.0 | NaN | 198.0 |
+| MSP-ORD | 417.0 | 158.0 | 171.0 | 99.0 | 158.0 |
+| SEA-LAX | 179.0 | 199.0 | 179.0 | 153.0 | 164.0 |
 
 ### Price by Stops
 
