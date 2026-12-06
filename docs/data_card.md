@@ -1,6 +1,6 @@
 # Kaggle Dataset Source
 
-<a href="https://www.kaggle.com/datasets/pooyanayebi/airfare-time-machine-us-flight-prices" target="_blank" rel="noopener noreferrer">Airfaire Time Machine (Kaggle)</a>
+<a href="https://www.kaggle.com/datasets/pooyanayebi/airfare-time-machine-us-flight-prices" target="_blank" rel="noopener noreferrer">Airfair Time Machine (Kaggle)</a>
 
 # About the Dataset
 
@@ -18,11 +18,11 @@ Sampling code:
 routes = ["MSP-ORD", "LAS-LAX", "LAX-IAH", "LAX-ATL", "EWR-SFO", "SEA-LAX", "BOS-LAX"]
 
 duckdb.sql(f"""COPY (
-SELECT \*
-FROM 'dataset/flight_prices.parquet'
-WHERE route IN ({", ".join(repr(r) for r in routes)})
-) TO 'training-data/sample_flights.parquet' (FORMAT parquet)
-""")
+            SELECT *
+            FROM 'data/raw/flight_prices.parquet'
+            WHERE route IN ({", ".join(repr(r) for r in routes)})
+            ) TO 'data/sample/sample_flights.parquet' (FORMAT parquet)
+            """)
 ```
 
 This produced ~500k rows of useable data.
