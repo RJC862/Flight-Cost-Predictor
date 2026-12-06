@@ -106,3 +106,16 @@ Median price by route x airline:
 The number of stops does not affect the median, but greatly affects the price spread. You can generally expect flights to be priced similarly for more stops. The less stops there are, the more variability in pricing.
 
 ![Price by Stops](../images/price-by-stops.png)
+
+### Seasonality
+
+![Price by departure day/month - Median](../images/price-by-dep-day.png)
+
+![Price by departure day/month - Mean](../images/price-by-dep-day-mean.png)
+
+Clearly, Sunday tends to be the most expensive departure day and Tuesday is the cheapest. This could be the price of convenience, giving travelers a whole business week to do whatever they are traveling for. This hypothesis is backed up by the fact that Monday and Friday are nearly tied for the second most expensive days for departure. Each of these choices gives travelers a full business week to attend to whatever requires their presence.
+
+As for the months, the summer months are more expensive, with the following fall months being the cheapest. The most natural reasoning for this may be that the summer is prime time for travel. Higher demand leads to higher pricing etc. etc.
+The fall months are cheaper because school is starting, meaning less traveling for families. The cost gradually rises, matching the summer months around Christmas time, another prime time for traveling.
+
+I included both the median and mean distributions to show that the prices are quite evenly dispersed, with the mean and median sharing very similar shapes. This indicates that there are not many outliers or unexpected values present, meaning the relationship shown is reliable and generally correct.
