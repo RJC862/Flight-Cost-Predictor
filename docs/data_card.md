@@ -119,3 +119,13 @@ As for the months, the summer months are more expensive, with the following fall
 The fall months are cheaper because school is starting, meaning less traveling for families. The cost gradually rises, matching the summer months around Christmas time, another prime time for traveling.
 
 I included both the median and mean distributions to show that the prices are quite evenly dispersed, with the mean and median sharing very similar shapes. This indicates that there are not many outliers or unexpected values present, meaning the relationship shown is reliable and generally correct.
+
+### Price by Trajectory
+
+![Price by Trajectory](../images/price-by-trajectory.png)
+
+Trajectory or 'flight' is described by route, airline, departure date, departure time, and itinerary id. Seven individual flights were chosen.
+
+Most of the prices fluctate heavily, with a couple exceptions. Clearly, the intial price distribution plot did not show the full picture. However, it's still generally true that prices increase dramatically around a month before the departure date. During this period of increase, though, there is still heavy fluctuation, as seen by the green and orange lines.
+
+It could be possible that these fluctuations are caused by people canceling flights and the airline's supply of seats. As for the fluctation before the final month, I'm not entirely sure. It could be the airline adjusting prices to beat competition, or simply to match measured demand at that point in time. If many people are buying a ticket for that flight, it may be smarter to increase the price. Otherwise, making the flight cheaper will encourage people to book with that airline.
