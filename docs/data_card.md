@@ -25,7 +25,7 @@ duckdb.sql(f"""COPY (
             """)
 ```
 
-This produced ~500k rows of useable data.
+This produced ~ 5 million rows of useable data.
 
 # Schema
 
