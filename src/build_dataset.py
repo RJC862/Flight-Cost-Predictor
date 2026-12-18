@@ -29,7 +29,7 @@ COLUMN_MAP = {
     "price_usd": "price"
 }
 
-# Loads a dataframe with only the necessary columns
+
 def load_flights(path: str) -> pd.DataFrame:
     df = pd.read_parquet(path)
     df = df.rename(columns=COLUMN_MAP)
@@ -52,32 +52,29 @@ df = load_flights(SAMPLE_PATH)
 N = 7
 FLIGHT_KEY = ["route", "airline", "departure_date", "departure_time", "itinerary_id"]
 
-# one row per flight per observed day, keeping all columns
 df = (df.sort_values(FLIGHT_KEY + ["observed_date", "price"]))
 
 g = df.groupby(FLIGHT_KEY, sort=False)
 
-# mean of the next 7 observed prices, excluding today
+# calculate targets
+# The mean percentage change over the next seven days
 future = pd.concat([g["price"].shift(-k) for k in range(1, N + 1)], axis=1)
-df["future_mean"] = future.mean(axis=1, skipna=False)   # NaN if any day is missing
+df["future_mean"] = future.mean(axis=1, skipna=False)
 
-# make sure the window really spans all 7 days with no gaps
-window_end = g["observed_date"].shift(-N)
-valid = window_end == df["observed_date"] + pd.Timedelta(days=N)
-df.loc[~valid, "future_mean"] = float("nan")
-
-df["target"] = df["future_mean"] - df["price"]   # negative = waiting is cheaper
-df = df.dropna(subset=["target"])
+df["target"] = df["future_mean"] - df["price"]
 
 counts = df.groupby(FLIGHT_KEY, observed=True).size()
 key = counts[counts >= 15].index[0]
 
-# split the data at August 1, 2026
-# The target looks ahead 7 days to calculate the mean price over the next week
-# so, drop the 7 observation days before August.
-train_df = df[df["observed_date"] < "2026-07-25"] # ~ 3.9 million rows
-val_df = df[df["observed_date"] >= "2026-08-1"] # ~ 1.8 million rows
+# seven days are dropped from the training and validation splits so target calculations don't
+# reach into other splits
+train_df = df[df["observed_date"] < "2026-07-25"] # March 17 - July 31
+val_df = df["2026-08-01" <= df["observed_date"] < "2026-08-25"] # August
+test_df = df["2026-09-01" <= df["observed_date"] <= "2026-09-30"] # September
 
 
 train_inputs = ["days_before_departure", "dep_month", "route", "airline", "price",
                    "stops", "duration_min", "dep_hour"]
+
+X = df[train_inputs]
+Y = df["target"]
